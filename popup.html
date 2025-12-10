@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настройки Анализатора Тона</title>
+    <!-- Подключаем Tailwind CSS для быстрого и красивого дизайна -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Убедимся, что Popup имеет фиксированный размер */
+        body {
+            width: 300px;
+            min-height: 180px;
+            padding: 0;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+    </style>
+</head>
+<body class="p-4">
+
+    <div class="flex justify-between items-center mb-4">
+        <h1 class="text-xl font-bold text-gray-800">Анализатор Тона</h1>
+        <div id="statusIndicator" class="text-xs font-semibold px-2 py-1 rounded-full"></div>
+    </div>
+
+    <p class="text-sm text-gray-600 mb-4">Мгновенный анализ выделенного текста.</p>
+
+    <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+        <div class="flex items-center justify-between">
+            <label for="analyzerToggle" class="text-sm font-medium text-gray-700">Включить/Выключить</label>
+            <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="analyzerToggle" class="sr-only peer">
+                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer dark:bg-gray-600 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-500 peer-checked:bg-blue-600"></div>
+            </label>
+        </div>
+        <p class="text-xs text-gray-500 mt-2" id="toggleStatus">Анализ при выделении текста сейчас активен.</p>
+    </div>
+
+    <div id="apiStatus" class="mt-4 text-xs text-center p-2 rounded-md"></div>
+
+    <script src="popup.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Аналізатор Тону (MVP)",
+  "version": "1.2",
+  "description": "Миттєвий аналіз тону та стилю виділеного тексту за допомогою AI.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icon48.png"
+    },
+    "default_title": "Аналізатор Тону"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "webRequest",
+    "storage" 
+  ],
+  "host_permissions": [
+    "<all_urls>", 
+    "https://generativelanguage.googleapis.com/*"
+  ]
+}
